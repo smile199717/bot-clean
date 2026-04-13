@@ -1,0 +1,18 @@
+app = "bot-clean"
+primary_region = "nrt"
+
+[build]
+  builder = "paketobuildpacks/builder:base"
+
+[env]
+  # 你的 Discord Token 或 Google JSON Secret 可以放這裡
+  DISCORD_TOKEN = "你的BOT_TOKEN"
+  GOOGLE_CREDENTIALS = "你的JSON整行貼上或用Secrets方式設定"
+
+[processes]
+worker = "python bot.py"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
